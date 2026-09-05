@@ -1,87 +1,263 @@
 # stsc-ogtt: replication material for *Using waveform types, discrete Sobolev distances, and trend compatibility to cluster short time series of clinical data*
 
-Everything needed to reproduce the numbers, tables and figures of the manuscript,
-and nothing else. The clinical cohort (1283 paired five-point OGTTs) cannot be
-shared; `data/` holds a sample in the same format, and `data/make_sample_data.py`
-writes a synthetic one so that every script runs end to end. With either, the
-scripts run; only with the full cohort do they return the values of the paper.
+This repository contains the code needed to run the manuscript replication
+pipeline.
+
+Reproducing the exact numerical results, tables, and figures reported in the
+manuscript requires the full clinical cohort, which cannot be distributed.
+
+`data/` contains data in the same expected format, and
+`data/make_sample_data.py` can generate a synthetic cohort so that the complete
+pipeline can be exercised end to end.
+
+With the sample or synthetic data, all scripts can be executed and the complete
+workflow can be tested. Only the full clinical cohort reproduces the values
+reported in the paper.
 
 ## Layout
 
-    stsclust/        installable method package (MIT license)
+    stsclust/          installable implementation of the method
+        README.md      package documentation and usage
+        LICENSE        MIT license for the package
+        CITATION.cff   citation metadata
         src/stsclust/  package implementation
         tests/         package tests
-    analysis/        one script per part of the paper, run in the order of run_all.sh
-    benchmarks/      DIB-C, the precursor compared in Sec. VII
-    data/            cleaned_data.npz (sample or synthetic) and the generator
-    results/         what the scripts write: JSON, CSV, results/tables/*.tex
-    figures/         what the scripts draw
-    run_all.sh       the whole chain, in order
+
+    analysis/          replication scripts, numbered by execution order
+    benchmarks/        DIB-C, the precursor compared in Sec. VII
+    data/              sample/synthetic cohort and data generator
+    results/           generated JSON, CSV, and LaTeX tables
+    figures/           primary generated figures
+    run_all.sh         canonical end-to-end execution order
+
+`stsclust/` is kept as a self-contained Python project. The replication scripts
+under `analysis/` use that implementation but remain separate from the package
+itself.
+
+For package-specific installation, usage, API notes, and tests, see
+[`stsclust/README.md`](stsclust/README.md).
+
+The package is released under the
+[MIT License](stsclust/LICENSE).
 
 ## Setup
 
-    python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-    pip install -r requirements.txt
-    pip install -e stsclust
-    pytest stsclust/tests                                   # optional, ~1 min
+### Linux / macOS
 
-Versions in `requirements.txt` are the ones behind every number in the paper
-(numpy 2.2.6, scipy 1.15.3, scikit-learn 1.7.2, tslearn 0.9.0). Newer versions
-of scikit-learn change the random initialization of k-means and GMM, and the
-benchmark columns move in the third decimal.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+
+python -m pip install -r requirements.txt
+python -m pip install -e stsclust
+
+python -m pytest stsclust/tests
+```
+
+### Windows PowerShell
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+
+python -m pip install -r requirements.txt
+python -m pip install -e stsclust
+
+python -m pytest stsclust/tests
+```
+
+The package tests are optional for running the replication pipeline, but they
+provide a quick check that the core implementation is working correctly.
+
+The versions pinned in `requirements.txt` are the ones used to generate the
+numbers reported in the manuscript:
+
+- numpy 2.2.6
+- scipy 1.15.3
+- scikit-learn 1.7.2
+- tslearn 0.9.0
+
+Newer versions of scikit-learn may change the random initialization of k-means
+and GMM, causing some benchmark values to move in the third decimal place.
 
 ## Data
 
-`data/cleaned_data.npz` holds `G` and `I`, float arrays of shape (N, 5) with the
-glycemia (mg/dL) and insulinemia (uU/mL) at 0, 30, 60, 90 and 120 min,
-`normal_primary`, a boolean of length N with the clinical criterion of Sec. V,
-and `t`, the grid. `analysis/00_build_cohort.py` documents how the file was
-built from the raw export (cleaning rule and criterion); it needs the raw file
-and is kept for provenance only. `analysis/common.clinically_normal` is the
-criterion itself.
+`data/cleaned_data.npz` contains:
 
-    python data/make_sample_data.py        # synthetic cohort, N=600, if no data file is present
+- `G`: glycemia curves, shape `(N, 5)`, in mg/dL
+- `I`: insulinemia curves, shape `(N, 5)`, in uU/mL
+- `normal_primary`: boolean clinical classification of length `N`
+- `t`: sampling grid at 0, 30, 60, 90, and 120 minutes
+
+The full clinical cohort contains 1283 paired five-point OGTT curves.
+
+`analysis/00_build_cohort.py` documents how `cleaned_data.npz` was constructed
+from the original clinical export, including the cleaning rule and clinical
+criterion. The raw clinical source file cannot be distributed, so this script
+is retained for provenance and is not part of the public replication run.
+
+The operative clinical criterion is implemented in `analysis/common.py` as
+`clinically_normal`.
+
+If no `data/cleaned_data.npz` file is available, a synthetic cohort can be
+generated with:
+
+```bash
+python data/make_sample_data.py
+```
+
+The synthetic cohort has `N=600` and follows the expected input structure. Its
+purpose is to exercise the complete computational pipeline, not to reproduce
+the clinical results of the manuscript.
 
 ## Run
 
-    ./run_all.sh                            # or: PYTHON=python3 ./run_all.sh
+The canonical execution order is defined in `run_all.sh`.
 
-About 2 h on a laptop with the full cohort, most of it in
-`09_visual_benchmark.py` (k-Shape and DTW k-means refit 110 times each for the
-stability column) and in the Appendix D sweeps (`41_`--`43_`). Every script also
-runs standalone (`python analysis/NN_name.py`) once the ones before it have run.
+```bash
+./run_all.sh
+```
+
+A specific Python executable can also be supplied:
+
+```bash
+PYTHON=python3 ./run_all.sh
+```
+
+The script first checks whether `data/cleaned_data.npz` exists. If it does not,
+`data/make_sample_data.py` generates the synthetic cohort automatically.
+
+With the full clinical cohort, the complete run takes approximately 2 hours on
+a laptop. Most of the runtime is spent in:
+
+- `09_visual_benchmark.py`, where k-Shape and DTW k-means are repeatedly refit
+  for the stability estimates
+- the Appendix D sweeps:
+  `14_group_count_sweep.py` through `16_gap_under_our_distance.py`
+
+Individual scripts can also be run directly:
+
+```bash
+python analysis/NN_name.py
+```
+
+provided that their upstream outputs have already been generated.
+
+`run_all.sh` is the canonical source of truth for execution order.
+
+## Pipeline order
+
+The replication pipeline runs in the following order:
+
+```text
+01_waveform_types.py
+01_waveform_types.py --variable I
+02_production_figures.py
+03_production_figures_fig1_aux.py
+04_classconditional_check.py
+05_conditional_family_health.py
+06_figure4_heatmap_v2.py
+07_reconstruction_insample.py
+08_mismatch_audit.py
+09_visual_benchmark.py
+10_table_expansion.py
+11_figure_residual_profile.py
+12_dibc_pooled.py
+13_ours_reference_point.py
+14_group_count_sweep.py
+15_group_count_penalty.py
+16_gap_under_our_distance.py
+17_combined_grid_figure.py
+18_sensitivity.py
+19_noise_injection.py
+20_synthetic.py
+21_figure_sensitivity.py
+```
+
+`01_waveform_types.py` is run once for glucose and once for insulin.
+
+`00_build_cohort.py` precedes this sequence conceptually, but requires the
+private raw clinical export and is therefore retained for provenance rather
+than included in `run_all.sh`.
 
 ## What each script backs
 
 | script | part of the paper |
 |---|---|
-| `01_waveform_types` | the 7 glucose and 8 insulin types, Table II, the plateau in eps, the k=2 refinement (Sec. VI) |
-| `02_production_figures`, `_fig1_aux` | Figs. 1 and 2; the benchmark atlases (Figs. S1, S2) |
-| `04_classconditional_check` | the class-restricted rerun (Sec. VI) |
-| `05_conditional_family_health`, `06_figure4_heatmap_v2` | Cramer's V, the additive logistic model, Fig. 3 |
-| `07_reconstruction_insample`, `08_mismatch_audit`, `09_visual_benchmark`, `10_table_expansion` | Table I, one column block each; `57_` writes `results/tables/benchmark_main.tex` |
+| `01_waveform_types` | the 7 glucose and 8 insulin types, Table II, the plateau in eps, and the k=2 refinement (Sec. VI) |
+| `02_production_figures`, `03_production_figures_fig1_aux` | Figs. 1 and 2; benchmark atlases (Figs. S1, S2) |
+| `04_classconditional_check` | class-restricted rerun (Sec. VI) |
+| `05_conditional_family_health`, `06_figure4_heatmap_v2` | Cramer's V, additive logistic model, and Fig. 3 |
+| `07_reconstruction_insample`, `08_mismatch_audit`, `09_visual_benchmark`, `10_table_expansion` | Table I, one column block each; `10_table_expansion` writes `results/tables/benchmark_main.tex` |
 | `11_figure_residual_profile` | Fig. S3 |
-| `12_dibc_pooled` + `benchmarks/dibc.py` | the DIB-C sentence of Sec. VII |
-| `13_ours_reference_point`, `41_`, `42_`, `43_`, `17_combined_grid_figure` | Appendix D and Fig. S4 |
+| `12_dibc_pooled` + `benchmarks/dibc.py` | DIB-C comparison in Sec. VII |
+| `13_ours_reference_point`, `14_group_count_sweep`, `15_group_count_penalty`, `16_gap_under_our_distance`, `17_combined_grid_figure` | Appendix D and Fig. S4 |
 | `18_sensitivity`, `19_noise_injection`, `20_synthetic`, `21_figure_sensitivity` | Appendix E and its two figures |
 
-`common.py` holds the data path, the parameters of the paper, the clinical
-criterion, and the two time-series methods of Table I; `figstyle.py` the figure
-style. The benchmark table is assembled from three scripts that refit the same
-partitions independently; `results/benchmark_summary.csv` (from `33_`) and
-`results/reconstruction_insample.csv` (from `61_`) must agree on `eta2_level`
-and `largest_pct` for every method, which is the check that the three ran in
-the same environment.
+`common.py` contains the shared data paths, manuscript parameters, clinical
+criterion, and the two time-series benchmark methods used in Table I.
+
+`figstyle.py` contains the shared figure styling.
+
+The benchmark table is assembled from multiple scripts that independently refit
+the same partitions. As a consistency check, `results/benchmark_summary.csv`,
+generated by `09_visual_benchmark.py`, and `results/reconstruction_insample.csv`,
+generated by `07_reconstruction_insample.py`, must agree on `eta2_level` and
+`largest_pct` for every method.
+
+Agreement between these outputs helps verify that the relevant benchmark
+calculations were generated under the same pipeline configuration.
 
 ## Expected values with the full cohort
 
-7 glucose and 8 insulin types at k=1, eps=0.1, N_min=15 (coverage 0.984 and
-0.999; residual 21 and 1 curves); Table I as printed in the paper, e.g. ours
-RMSE 15.9 / 24.1, stability 0.818 / 0.738, eta^2 0.262 / 0.025; Cramer's V 0.350;
-deviance 57.80 on 42 degrees of freedom. With the synthetic data the counts and
-values differ, and that is expected.
+With the full clinical cohort, the manuscript reports:
+
+- 7 glucose waveform types
+- 8 insulin waveform types
+- `k=1`
+- `eps=0.1`
+- `N_min=15`
+- glucose coverage: 0.984
+- insulin coverage: 0.999
+- residual curves: 21 glucose and 1 insulin
+
+Representative Table I values for the proposed method include:
+
+- RMSE: 15.9 / 24.1
+- stability: 0.818 / 0.738
+- eta^2: 0.262 / 0.025
+
+Additional reported values include:
+
+- Cramer's V: 0.350
+- deviance: 57.80 on 42 degrees of freedom
+
+With the sample or synthetic cohort, group counts, metrics, tables, and figures
+will differ. This is expected.
+
+## Beta note
+
+This repository is currently a private reproducibility beta.
+
+The complete pipeline has been tested end to end with the local installable
+`stsclust` package and the analysis sequence defined in `run_all.sh`.
+
+Some cleanup is still planned before a public release, including normalization
+of a small number of legacy figure-output paths.
+
+A few scripts may still generate files under `Figures_Final/` instead of
+`figures/`.
+
+`Figures_Final/` is generated output and is ignored by Git. These paths will be
+normalized before the public release.
 
 ## Citation
 
-See `stsclust/CITATION.cff`. The code is released under the MIT license.
+For citation metadata, see
+[`stsclust/CITATION.cff`](stsclust/CITATION.cff).
 
+For package documentation and usage, see
+[`stsclust/README.md`](stsclust/README.md).
+
+The `stsclust` package is released under the
+[MIT License](stsclust/LICENSE).
