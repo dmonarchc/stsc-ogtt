@@ -8,18 +8,23 @@ that produced the numbers in the paper, and two helpers used in more than one
 place. Nothing else is global.
 """
 from __future__ import annotations
+
 import os
+import sys
+
 import numpy as np
 
-import sys
+# Make the local stsclust package importable from analysis scripts.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# make the package importable however this script was invoked
-for _p in (ROOT, os.path.join(ROOT, "stsclust")):   # package dir LAST -> ends up first on sys.path
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
+PACKAGE_SRC = os.path.join(ROOT, "stsclust", "src")
+
+if PACKAGE_SRC not in sys.path:
+    sys.path.insert(0, PACKAGE_SRC)
+
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(ROOT, "results")
 FIG = os.path.join(ROOT, "figures")
+
 os.makedirs(FIG, exist_ok=True)
 os.makedirs(OUT, exist_ok=True)
 

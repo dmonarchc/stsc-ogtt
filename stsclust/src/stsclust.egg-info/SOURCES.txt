@@ -1,0 +1,17 @@
+LICENSE
+README.md
+pyproject.toml
+src/stsclust/__init__.py
+src/stsclust/cluster.py
+src/stsclust/distance.py
+src/stsclust/estimator.py
+src/stsclust/gate.py
+src/stsclust/metrics.py
+src/stsclust/synthetic.py
+src/stsclust/trends.py
+src/stsclust.egg-info/PKG-INFO
+src/stsclust.egg-info/SOURCES.txt
+src/stsclust.egg-info/dependency_links.txt
+src/stsclust.egg-info/requires.txt
+src/stsclust.egg-info/top_level.txt
+tests/test_stsclust.py
