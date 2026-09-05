@@ -1,9 +1,0 @@
-LICENSE
-README.md
-pyproject.toml
-stsclust.egg-info/PKG-INFO
-stsclust.egg-info/SOURCES.txt
-stsclust.egg-info/dependency_links.txt
-stsclust.egg-info/requires.txt
-stsclust.egg-info/top_level.txt
-tests/test_stsclust.py
