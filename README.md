@@ -51,6 +51,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip install -e stsclust
 
+python -m pip install pytest
 python -m pytest stsclust/tests
 ```
 
@@ -63,6 +64,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python -m pip install -e stsclust
 
+python -m pip install pytest
 python -m pytest stsclust/tests
 ```
 
