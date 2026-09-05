@@ -13,7 +13,7 @@ a family the methods separate by line style and marker, so identity never rests
 on color alone. The fasting point is exact for every method, which the shared
 origin shows directly.
 
-    python 62_figure_residual_profile.py
+    python 11_figure_residual_profile.py
 writes Figures_Final/Figure_S_residual_profile.{pdf,png} and
 Figure_S_residual_profile_legend.pdf
 """
@@ -111,3 +111,4 @@ if __name__ == "__main__":
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write(TEXFRAG)
     print("wrote results/tables/figure_residual_profile.tex")
+

@@ -57,7 +57,7 @@ fitted-residual heatmap that used to be plotted here (the former Figure_4)
 has been dropped -- both the panel and the logit(p_ij) = alpha + beta_G[i] +
 beta_I[j] assumption it visualized were judged to cost more in unstated
 assumptions than they returned in insight. Figure_4 is now produced solely
-by 40_figure4_heatmap_v2.py (observed-share heatmap only, no model fit).
+by 06_figure4_heatmap_v2.py (observed-share heatmap only, no model fit).
 This script no longer touches Figures_Final/ at all -- it only writes the
 statistical results below (the omnibus interaction test, bootstrap, and
 per-cell diagnostics are still live findings, independent of that plotting
@@ -66,7 +66,7 @@ decision).
 Writes:
     results/conditional_family_health_GxI.json
 
-    python 40_conditional_family_health.py
+    python 05_conditional_family_health.py
 """
 from __future__ import annotations
 import os, sys, json
@@ -450,3 +450,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

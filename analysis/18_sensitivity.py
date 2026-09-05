@@ -2,9 +2,9 @@
 N_min (heatmap), and ablation of the distance D_s^1 (value term only,
 difference term only, both, and the ratio w_0/w_1).
 
-    python analysis/70_sensitivity.py
+    python analysis/18_sensitivity.py
 writes results/sensitivity_eps_nmin.csv and results/ablation_distance.csv;
-73_figure_sensitivity.py draws the figure from them.
+21_figure_sensitivity.py draws the figure from them.
 """
 from __future__ import annotations
 import os, sys, json, warnings
@@ -48,9 +48,10 @@ def main():
     da = pd.DataFrame(abl); da.to_csv(os.path.join(OUT, "ablation_distance.csv"), index=False)
     # the labels of (1,1) and the ablations are label-permuted between runs, so
     # changed_pct is only meaningful after matching; recompute from ARI in the text.
-    # The figure of these two files is drawn by 73_figure_sensitivity.py.
+    # The figure of these two files is drawn by 21_figure_sensitivity.py.
     print(da.to_string(index=False))
 
 
 if __name__ == "__main__":
     main()
+

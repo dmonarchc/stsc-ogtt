@@ -15,7 +15,7 @@ share, and the per-family sign-contradiction share reported as an interval
 [min, max] over families (a member contradicts when its gated waveform
 pattern at eps=0.1 opposes the family consensus at any position).
 
-    python 33_visual_benchmark.py
+    python 09_visual_benchmark.py
 """
 from __future__ import annotations
 import os, sys, json
@@ -220,3 +220,4 @@ def benchmark(VAR, G, WG, ylim, normal, labpair):
 
 if __name__ == "__main__":
     main()
+

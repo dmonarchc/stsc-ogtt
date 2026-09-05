@@ -2,7 +2,7 @@
 noise by amplitude quartile (71_). House style: 180 mm, 8 pt, no panel titles,
 legend below the panels and also in a separate file.
 
-    python analysis/73_figure_sensitivity.py
+    python analysis/21_figure_sensitivity.py
 writes Figures_Final/Figure_S_sensitivity.{pdf,png} and Figure_S_sensitivity_legend.pdf.
 """
 from __future__ import annotations
@@ -69,3 +69,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

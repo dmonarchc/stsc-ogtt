@@ -1,4 +1,4 @@
-"""Fix to the gap statistic in 42_group_count_penalty.py: score every method's
+"""Fix to the gap statistic in 15_group_count_penalty.py: score every method's
 dispersion under D_s^k(w) instead of each method's own native representation.
 
 The author's objection to the original gap panel was correct and confirmed
@@ -44,7 +44,7 @@ Writes:
     results/group_count_ours_point.json -- gap/gap_sk updated the same way.
     Figures/group_count_penalty_{VAR}.pdf/.png -- replotted.
 
-    python 43_gap_under_our_distance.py
+    python 16_gap_under_our_distance.py
 """
 from __future__ import annotations
 import os, sys, json, time
@@ -60,7 +60,7 @@ from stsclust import sobolev_distance_matrix
 from sklearn.cluster import KMeans, AgglomerativeClustering
 from sklearn.mixture import GaussianMixture
 import importlib
-m42 = importlib.import_module("42_group_count_penalty")
+m42 = importlib.import_module("15_group_count_penalty")
 
 FIG = os.path.join(ROOT, "figures")
 GRID = m42.GRID
@@ -163,7 +163,7 @@ def main():
     # type count would move the curves and leave the marker at 7/8. Read it from the JSON.
     _op = os.path.join(OUT, "group_count_ours_point.json")
     if not os.path.exists(_op):
-        raise SystemExit("results/group_count_ours_point.json is missing -- run 40a_ours_reference_point.py first.")
+        raise SystemExit("results/group_count_ours_point.json is missing -- run 13_ours_reference_point.py first.")
     ours_g = {v: d["g_ours"] for v, d in json.load(open(_op)).items() if not v.startswith("_")}
     ours_all = json.load(open(os.path.join(OUT, "group_count_ours_point.json")))
     for VAR, X in (("G", G), ("I", I)):
@@ -203,3 +203,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

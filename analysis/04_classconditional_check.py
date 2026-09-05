@@ -26,3 +26,4 @@ for name, mask in (("normals", normal), ("abnormals", ~normal)):
     print(name, out[name], flush=True)
 json.dump(out, open(os.path.join(ROOT, "results/classconditional_check.json"), "w"), indent=1)
 print("done")
+

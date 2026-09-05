@@ -4,10 +4,10 @@ marker that 41_/42_/43_/44_/45_ draw as a black X on their group-count panels.
 WHY THIS EXISTS (2026-08-25, found during the data refresh). The "ours"
 marker had three separate origins, none of them reproducible:
 
-  1. `41_group_count_sweep.py`'s module-level `OURS` dict -- HARDCODED
+  1. `14_group_count_sweep.py`'s module-level `OURS` dict -- HARDCODED
      numbers, transcribed by hand from Table III ("Table III's matched-count
      numbers", per its own comment).
-  2. `44_combined_grid_figure.py` and `45_split_panels.py`'s `OURS_SWEEP`
+  2. `17_combined_grid_figure.py` and `45_split_panels.py`'s `OURS_SWEEP`
      dicts -- the SAME hardcoded numbers, copy-pasted into two more files.
   3. `results/group_count_ours_point.json` -- an orphan file that NO script
      in the tree ever created. 42_ reads it guarded by os.path.exists, 43_
@@ -54,7 +54,7 @@ so the size of the choice is visible rather than hidden. Nothing plots it.
 Writes:
     results/group_count_ours_point.json
 
-    python 40a_ours_reference_point.py
+    python 13_ours_reference_point.py
 """
 from __future__ import annotations
 import os, sys, json, importlib
@@ -67,7 +67,7 @@ from stsclust.trends import waveform
 from stsclust import sobolev_distance_matrix
 from sklearn.metrics import silhouette_score
 
-m42 = importlib.import_module("42_group_count_penalty")   # reuse its exact helpers/constants
+m42 = importlib.import_module("15_group_count_penalty")   # reuse its exact helpers/constants
 D_TEMPLATE = m42.D_TEMPLATE
 pseudo_F = m42.pseudo_F
 
@@ -120,7 +120,7 @@ def sweep_metrics(var):
     if len(row) != 1:
         raise RuntimeError(
             f"benchmark_summary.csv has {len(row)} rows for ({var}, {OURS_METHOD_NAME}); expected exactly 1. "
-            "Re-run 33_visual_benchmark.py before this script.")
+            "Re-run 09_visual_benchmark.py before this script.")
     row = row.iloc[0]
     return dict(g=int(row["g"]), rmse_oos=round(float(row["rmse_oos"]), 2),
                 stability=round(float(row["stability"]), 4),
@@ -148,11 +148,11 @@ def main():
         out[var] = rec
 
     out["_provenance"] = dict(
-        written_by="analysis/40a_ours_reference_point.py",
+        written_by="analysis/13_ours_reference_point.py",
         sources=["results/waveform_types_{G,I}.json (k=1, eps=0.1, seed=0)",
                  "results/benchmark_summary.csv (STSC waveform types row)",
-                 "recomputed with 42_group_count_penalty.py's helpers"],
-        gap_fields_owned_by="analysis/43_gap_under_our_distance.py (preserved here, never recomputed)",
+                 "recomputed with 15_group_count_penalty.py's helpers"],
+        gap_fields_owned_by="analysis/16_gap_under_our_distance.py (preserved here, never recomputed)",
         bic_denominator="full cohort N (42_'s convention); bic_recon_covered_denom is the n_covered variant",
     )
     with open(PATH, "w") as f:
@@ -169,3 +169,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

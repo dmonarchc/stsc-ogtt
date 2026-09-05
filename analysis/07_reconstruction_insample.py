@@ -13,7 +13,7 @@ Our method leaves unassigned the curves compatible with none of the selected
 patterns; those are excluded from its sums and from its N, which is the only
 asymmetry with the benchmarked rows.
 
-    python 61_reconstruction_insample.py
+    python 07_reconstruction_insample.py
 writes results/reconstruction_insample.csv
 """
 from __future__ import annotations
@@ -84,3 +84,4 @@ for VAR, X in (("G", G), ("I", I)):
 
 pd.DataFrame(rows).to_csv(os.path.join(OUT, "reconstruction_insample.csv"), index=False)
 print("wrote results/reconstruction_insample.csv")
+

@@ -14,7 +14,7 @@ STANDALONE script -- does not touch Figure_1.pdf. Writes only:
     Figures_Final/Figure_1_aux.pdf
     Figures_Final/Figure_1_aux.png
 
-    python 34_production_figures_fig1_aux.py
+    python 03_production_figures_fig1_aux.py
 """
 from __future__ import annotations
 import os, sys, json
@@ -78,3 +78,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

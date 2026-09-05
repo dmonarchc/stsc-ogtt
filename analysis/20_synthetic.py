@@ -12,7 +12,7 @@ reports the agreement (ARI) of the recovered types with the planted ones, the
 coverage, the recovered and planted counts, and k-means on the waveform at the
 planted count as a reference.
 
-    python analysis/72_synthetic.py
+    python analysis/20_synthetic.py
 writes results/synthetic_benchmark.csv and Figures_Final/Figure_S_synthetic.{pdf,png}.
 """
 from __future__ import annotations
@@ -146,3 +146,4 @@ if __name__ == "__main__":
         plot(pd.read_csv(os.path.join(OUT, "synthetic_benchmark.csv")))
     else:
         main()
+

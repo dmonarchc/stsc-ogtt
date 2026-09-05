@@ -6,7 +6,7 @@ re-assigns the noisy curves to the reference types kept fixed, and (b) refits
 the whole algorithm. Reports label retention and ARI against the reference
 labels, by quartile of the excursion amplitude A, and the refitted count.
 
-    python analysis/71_noise_injection.py
+    python analysis/19_noise_injection.py
 writes results/noise_injection.csv and results/noise_injection_refit.csv.
 """
 from __future__ import annotations
@@ -106,3 +106,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

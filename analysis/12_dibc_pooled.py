@@ -8,7 +8,7 @@ stability is the mean pairwise ARI over B = 50 subsamples at phi = 0.8, seed 0;
 magnitude loading is the eta^2 of the per-curve mean level; trend coherence is
 the first-difference sign agreement of 02_baselines.py.
 
-    python 21_dibc_pooled.py
+    python 12_dibc_pooled.py
 
 Writes results/dibc_pooled.json.
 """
@@ -98,3 +98,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

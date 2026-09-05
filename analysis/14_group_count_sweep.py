@@ -2,7 +2,7 @@
 
 Table III / Figure_2G/I hand every baseline the matched count (g=7 glucose,
 g=8 insulin) and score it on RMSE, stability, eta^2, largest share and sign
-mismatch (33_visual_benchmark.py). 11_own_granularity.py separately lets
+mismatch (09_visual_benchmark.py). 11_own_granularity.py separately lets
 each method pick its own g via its own internal rule (silhouette,
 Calinski-Harabasz, or BIC) and reports only the composition at that one
 selected g.
@@ -11,7 +11,7 @@ Neither shows the CURVE: how each of those metrics moves as g is swept, and
 where each method's own internal criterion would place it on that curve.
 This script does that, method by method, g = 2..20, for both variables. It
 reuses the exact reconstruction/stability/eta^2/mismatch machinery of
-33_visual_benchmark.py (same folds, same bootstrap scheme, same waveform-
+09_visual_benchmark.py (same folds, same bootstrap scheme, same waveform-
 space reconstruction regardless of clustering representation) so the g=7/8
 points here should reproduce Table III's numbers as a sanity check.
 
@@ -30,7 +30,7 @@ Writes:
     results/group_count_sweep_G.csv,  results/group_count_sweep_I.csv
     Figures/group_count_sweep_G.pdf/.png, Figures/group_count_sweep_I.pdf/.png
 
-    python 41_group_count_sweep.py
+    python 14_group_count_sweep.py
 """
 from __future__ import annotations
 import os, sys, json, time
@@ -62,13 +62,13 @@ N_INIT_KM = 5                   # KMeans restarts (33_ uses 10)
 # copy-pasted into 44_/45_ as well, so a data refresh moved every curve on
 # these panels while the "ours" X marker silently kept the OLD cohort's
 # values. They now come from results/group_count_ours_point.json, written by
-# 40a_ours_reference_point.py -- run that first.
+# 13_ours_reference_point.py -- run that first.
 def _load_ours():
     p = os.path.join(OUT, "group_count_ours_point.json")
     if not os.path.exists(p):
         raise SystemExit(
-            "results/group_count_ours_point.json is missing -- run 40a_ours_reference_point.py first "
-            "(it needs 31_waveform_types.py and 33_visual_benchmark.py to have run).")
+            "results/group_count_ours_point.json is missing -- run 13_ours_reference_point.py first "
+            "(it needs 01_waveform_types.py and 09_visual_benchmark.py to have run).")
     return {v: d for v, d in json.load(open(p)).items() if not v.startswith("_")}
 
 
@@ -192,7 +192,7 @@ def sweep_variable(VAR, G, WG, normal):
     return rows
 
 
-# fixed method -> color-cycle-position order, shared with 42_group_count_penalty.py, so the
+# fixed method -> color-cycle-position order, shared with 15_group_count_penalty.py, so the
 # same method gets the same color across every companion figure regardless of a CSV's row order.
 # k-medoids D_s(w) is deliberately excluded from every plot (2026-08-24, author's call): it
 # directly minimizes D_s^k(w), so on the three D_s^k(w)-scored panels in 42_/43_ (silhouette,
@@ -268,3 +268,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

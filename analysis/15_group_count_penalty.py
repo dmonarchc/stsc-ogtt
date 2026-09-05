@@ -1,4 +1,4 @@
-"""Exploratory follow-on to 41_group_count_sweep.py: metrics that CAN push
+"""Exploratory follow-on to 14_group_count_sweep.py: metrics that CAN push
 back against adding more groups, requested after the sweep showed that
 RMSE/eta^2/largest-share improve with g almost by construction (more
 templates can only fit at least as well; that's not evidence about g).
@@ -54,7 +54,7 @@ Writes:
         (= 41_'s columns + this script's columns, joined)
     Figures/group_count_penalty_G.pdf/.png, Figures/group_count_penalty_I.pdf/.png
 
-    python 42_group_count_penalty.py
+    python 15_group_count_penalty.py
 """
 from __future__ import annotations
 import os, sys, json, time
@@ -269,7 +269,7 @@ def run_variable(VAR, G, WG):
     return rows
 
 
-# must match 41_group_count_sweep.py's CANONICAL_METHODS exactly, so the same method gets the
+# must match 14_group_count_sweep.py's CANONICAL_METHODS exactly, so the same method gets the
 # same color in both figures regardless of a CSV's (e.g. post-merge) row order. k-medoids D_s(w)
 # is deliberately excluded (see 41_'s comment): it directly optimizes D_s^k(w), so its position
 # on the three D_s^k(w)-scored panels here is close to tautological, not an independent result.
@@ -319,7 +319,7 @@ def main():
     # type count would move the curves and leave the marker at 7/8. Read it from the JSON.
     _op = os.path.join(OUT, "group_count_ours_point.json")
     if not os.path.exists(_op):
-        raise SystemExit("results/group_count_ours_point.json is missing -- run 40a_ours_reference_point.py first.")
+        raise SystemExit("results/group_count_ours_point.json is missing -- run 13_ours_reference_point.py first.")
     ours_g = {v: d["g_ours"] for v, d in json.load(open(_op)).items() if not v.startswith("_")}
     for VAR, X, WX in (("G", G, WG), ("I", I, WI)):
         print(f"=== penalty metrics: {VAR} ===", file=sys.stderr)
@@ -339,3 +339,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

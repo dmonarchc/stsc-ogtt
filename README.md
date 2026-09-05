@@ -8,7 +8,9 @@ scripts run; only with the full cohort do they return the values of the paper.
 
 ## Layout
 
-    stsclust/        the method (installable package, MIT license, tests)
+    stsclust/        installable method package (MIT license)
+        src/stsclust/  package implementation
+        tests/         package tests
     analysis/        one script per part of the paper, run in the order of run_all.sh
     benchmarks/      DIB-C, the precursor compared in Sec. VII
     data/            cleaned_data.npz (sample or synthetic) and the generator
@@ -45,7 +47,7 @@ criterion itself.
     ./run_all.sh                            # or: PYTHON=python3 ./run_all.sh
 
 About 2 h on a laptop with the full cohort, most of it in
-`33_visual_benchmark.py` (k-Shape and DTW k-means refit 110 times each for the
+`09_visual_benchmark.py` (k-Shape and DTW k-means refit 110 times each for the
 stability column) and in the Appendix D sweeps (`41_`--`43_`). Every script also
 runs standalone (`python analysis/NN_name.py`) once the ones before it have run.
 
@@ -53,15 +55,15 @@ runs standalone (`python analysis/NN_name.py`) once the ones before it have run.
 
 | script | part of the paper |
 |---|---|
-| `31_waveform_types` | the 7 glucose and 8 insulin types, Table II, the plateau in eps, the k=2 refinement (Sec. VI) |
-| `34_production_figures`, `_fig1_aux` | Figs. 1 and 2; the benchmark atlases (Figs. S1, S2) |
-| `53_classconditional_check` | the class-restricted rerun (Sec. VI) |
-| `40_conditional_family_health`, `40_figure4_heatmap_v2` | Cramer's V, the additive logistic model, Fig. 3 |
-| `61_reconstruction_insample`, `56_mismatch_audit`, `33_visual_benchmark`, `57_table_expansion` | Table I, one column block each; `57_` writes `results/tables/benchmark_main.tex` |
-| `62_figure_residual_profile` | Fig. S3 |
-| `21_dibc_pooled` + `benchmarks/dibc.py` | the DIB-C sentence of Sec. VII |
-| `40a_ours_reference_point`, `41_`, `42_`, `43_`, `44_combined_grid_figure` | Appendix D and Fig. S4 |
-| `70_sensitivity`, `71_noise_injection`, `72_synthetic`, `73_figure_sensitivity` | Appendix E and its two figures |
+| `01_waveform_types` | the 7 glucose and 8 insulin types, Table II, the plateau in eps, the k=2 refinement (Sec. VI) |
+| `02_production_figures`, `_fig1_aux` | Figs. 1 and 2; the benchmark atlases (Figs. S1, S2) |
+| `04_classconditional_check` | the class-restricted rerun (Sec. VI) |
+| `05_conditional_family_health`, `06_figure4_heatmap_v2` | Cramer's V, the additive logistic model, Fig. 3 |
+| `07_reconstruction_insample`, `08_mismatch_audit`, `09_visual_benchmark`, `10_table_expansion` | Table I, one column block each; `57_` writes `results/tables/benchmark_main.tex` |
+| `11_figure_residual_profile` | Fig. S3 |
+| `12_dibc_pooled` + `benchmarks/dibc.py` | the DIB-C sentence of Sec. VII |
+| `13_ours_reference_point`, `41_`, `42_`, `43_`, `17_combined_grid_figure` | Appendix D and Fig. S4 |
+| `18_sensitivity`, `19_noise_injection`, `20_synthetic`, `21_figure_sensitivity` | Appendix E and its two figures |
 
 `common.py` holds the data path, the parameters of the paper, the clinical
 criterion, and the two time-series methods of Table I; `figstyle.py` the figure
@@ -82,3 +84,4 @@ values differ, and that is expected.
 ## Citation
 
 See `stsclust/CITATION.cff`. The code is released under the MIT license.
+

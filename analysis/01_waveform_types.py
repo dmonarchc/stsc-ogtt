@@ -8,7 +8,7 @@ under D_s^k(w); the Monte Carlo of stsclust.trends gives the count, its
 replicate support, the stability and the residual. Amplitude and level are
 reported per type as physical severity coordinates.
 
-    python 31_waveform_types.py [--variable G] [--seeds 0 1 2 3]
+    python 01_waveform_types.py [--variable G] [--seeds 0 1 2 3]
 
 Writes results/waveform_types_<variable>.json (+ _table.csv).
 """
@@ -78,3 +78,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

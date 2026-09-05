@@ -23,7 +23,7 @@ Figure_3.pdf  1 x 2: glucose types (left), insulin types (right), x = type
               medoid points, any 2D embedding looks "separated" regardless
               of whether D_s^k(w) carries clinical signal).
 
-    python 34_production_figures.py
+    python 02_production_figures.py
 """
 from __future__ import annotations
 import os, sys, json
@@ -202,8 +202,8 @@ ARM_DODGE = {"glucose arm": -0.22, "insulin arm": 0.0, "conjunction": 0.22}
 
 def figure_3(G, I, arms, fig_w_in, fig_h_in):
     """SUPERSEDES the 2026-08-24 MDS-scatter-plus-soft-index-histogram design
-    (see 34_production_figures_lines_variant.py and
-    34_production_figures_pointrange_variant.py for the two intermediate
+    (see 02_production_figures_lines_variant.py and
+    02_production_figures_pointrange_variant.py for the two intermediate
     drafts and their rationale). 2026-08-25 replacement, following author
     discussion: an MDS embedding of only K=7/8 medoid points is close to
     guaranteed to look "separated" regardless of whether D_s^k(w) carries any
@@ -281,3 +281,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

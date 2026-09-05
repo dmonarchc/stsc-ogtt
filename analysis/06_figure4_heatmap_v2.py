@@ -9,12 +9,12 @@ one per variable, meant to be assembled by hand alongside the main grid.
 All three figures share the same data population as the original analysis
 (the N=1261 of 1283 subjects with a type label on BOTH axes [was 1306 of
 1328 pre-2026-08-25 data refresh], k=1/eps=0.1/
-seed=0 -- see 40_conditional_family_health.py for why the other 22 are
+seed=0 -- see 05_conditional_family_health.py for why the other 22 are
 excluded) and, for the auxiliary strips, the marginal per-type health share
 on that exact population (row/column sums of the same n_ij/k_ij used by the
 main heatmap) rather than the slightly different published Table tab:types
 h (computed on each axis's own full labeled set); the two agree to within
-~1 point (see 40_conditional_family_health.py's marginal_check output), so
+~1 point (see 05_conditional_family_health.py's marginal_check output), so
 this is a consistency choice, not a substantive difference.
 
 No model is fit anywhere in this script -- every plotted number is a
@@ -40,7 +40,7 @@ Writes:
     Figures_Final/Figure_4_I_aux.pdf, Figure_4_I_aux.png         (1x8)
     Figures_Final/Figure_4_colorbar.pdf, Figure_4_colorbar.png   (horizontal colorscale, 0-100%)
 
-    python 40_figure4_heatmap_v2.py
+    python 06_figure4_heatmap_v2.py
 """
 from __future__ import annotations
 import os, sys, json
@@ -187,3 +187,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

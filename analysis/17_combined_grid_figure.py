@@ -1,4 +1,4 @@
-"""Single compressed figure combining 41_group_count_sweep.py's and
+"""Single compressed figure combining 14_group_count_sweep.py's and
 42_/43_'s panels into one 5-row x 4-column grid, at the author's request
 (2026-08-24), instead of four separate PDFs.
 
@@ -39,7 +39,7 @@ results/group_count_ours_point.json) -- no refitting, this is a pure replot.
 Writes:
     Figures/group_count_combined.pdf/.png
 
-    python 44_combined_grid_figure.py
+    python 17_combined_grid_figure.py
 """
 from __future__ import annotations
 import os, sys, json
@@ -60,12 +60,12 @@ CANONICAL_METHODS = ["k-means raw", "k-means z-scored", "k-means differences", "
 # Was hardcoded here (and identically in the companion file and in 41_),
 # transcribed by hand from Table III -- so a data refresh moved every curve
 # while the "ours" X marker kept the OLD cohort's values. Now read from
-# results/group_count_ours_point.json (written by 40a_ours_reference_point.py).
+# results/group_count_ours_point.json (written by 13_ours_reference_point.py).
 def _load_ours_sweep():
     p = os.path.join(OUT, "group_count_ours_point.json")
     if not os.path.exists(p):
         raise SystemExit(
-            "results/group_count_ours_point.json is missing -- run 40a_ours_reference_point.py first.")
+            "results/group_count_ours_point.json is missing -- run 13_ours_reference_point.py first.")
     return {v: d for v, d in json.load(open(p)).items() if not v.startswith("_")}
 
 
@@ -101,7 +101,7 @@ def main():
     ours_point = json.load(open(os.path.join(OUT, "group_count_ours_point.json")))
     if not all("gap" in d for v, d in ours_point.items() if not v.startswith("_")):
         print("WARNING: group_count_ours_point.json has no gap value yet -- the gap panel's "
-              "'ours' marker will be MISSING from this figure. Run 43_gap_under_our_distance.py first.",
+              "'ours' marker will be MISSING from this figure. Run 16_gap_under_our_distance.py first.",
               file=sys.stderr)
 
     col_var = {0: "G", 1: "I", 2: "G", 3: "I"}
@@ -214,3 +214,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

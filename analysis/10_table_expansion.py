@@ -5,7 +5,7 @@ curve is reconstructed from the mean waveform of its own group, with no folds
 and no assignment step (61_). The trend mismatch columns come from 56_, and
 stability, eta^2 and the largest-group share from 33_.
 
-    python 57_table_expansion.py
+    python 10_table_expansion.py
 writes results/tables/benchmark_main.tex
 """
 from __future__ import annotations
@@ -65,3 +65,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -23,7 +23,7 @@ Five checks, all on the same full-cohort partitions Table I uses:
      more than one chosen trend, how the tie was resolved, and what the
      unassigned residual (coverage < 1) would contribute if forced in.
 
-    python 56_mismatch_audit.py
+    python 08_mismatch_audit.py
 
 Of what it writes, the manuscript uses three columns of `mismatch_audit.csv`:
 `pooled_eps0.1`, `pooled_after_repair` and `pooled_eps0.0`, which are the three
@@ -168,3 +168,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
