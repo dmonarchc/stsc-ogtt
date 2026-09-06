@@ -16,19 +16,18 @@ reported in the paper.
 
 ## Layout
 
-    stsclust/          installable implementation of the method
-        README.md      package documentation and usage
-        LICENSE        MIT license for the package
-        CITATION.cff   citation metadata
-        src/stsclust/  package implementation
-        tests/         package tests
-
-    analysis/          replication scripts, numbered by execution order
-    benchmarks/        DIB-C, the precursor compared in Sec. VII
-    data/              sample/synthetic cohort and data generator
-    results/           generated JSON, CSV, and LaTeX tables
-    figures/           primary generated figures
-    run_all.sh         canonical end-to-end execution order
+    LICENSE             repository license information
+    CITATION.cff        citation metadata
+    stsclust/           installable implementation of the method
+        README.md       package documentation and usage
+        src/stsclust/   package implementation
+        tests/          package tests
+    analysis/           replication scripts, numbered by execution order
+    benchmarks/         DIB-C, the precursor compared in Sec. VII
+    data/               sample/synthetic cohort and data generator
+    results/            generated JSON, CSV, and LaTeX tables
+    figures/            primary generated figures
+    run_all.sh          canonical end-to-end execution order
 
 `stsclust/` is kept as a self-contained Python project. The replication scripts
 under `analysis/` use that implementation but remain separate from the package
@@ -253,13 +252,28 @@ A few scripts may still generate files under `Figures_Final/` instead of
 `Figures_Final/` is generated output and is ignored by Git. These paths will be
 normalized before the public release.
 
+## Contact
+
+For questions regarding the repository, implementation, or reproducibility:
+
+- **Daniel Cisternas** — Maintainer and Developer  
+  Email: [cisternasdelriodaniel@gmail.com]
+
+For scientific correspondence regarding the manuscript and methodology:
+
+- **Seba Contreras** — Corresponding Author  
+  Email: [sacg93@gmail.com]
+
 ## Citation
 
-For citation metadata, see
-[`stsclust/CITATION.cff`](stsclust/CITATION.cff).
+For citation information, see [`CITATION.cff`](CITATION.cff).
 
 For package documentation and usage, see
 [`stsclust/README.md`](stsclust/README.md).
 
-The `stsclust` package is released under the
-[MIT License](stsclust/LICENSE).
+## License
+
+Source code is released under the [MIT License](LICENSES/MIT.txt).
+
+Analysis outputs, figures, tables, and other research materials are
+released under the [Creative Commons Attribution 4.0 International License](LICENSES/CC-BY-4.0.txt).

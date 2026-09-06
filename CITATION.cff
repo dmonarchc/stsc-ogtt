@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use stsclust, please cite the paper below."
+title: "stsclust"
+version: 0.1.0rc1
+date-released: 2026-09-06
+license: MIT
+repository-code: "https://github.com/dmonarchc/stsc-ogtt"
+authors:
+  - family-names: Kettlitz
+    given-names: Robyn J. N.
+  - family-names: Cisternas
+    given-names: Daniel
+  - family-names: Olivera-Nappa
+    given-names: Alvaro
+  - family-names: Medina-Ortiz
+    given-names: David
+  - family-names: Contreras
+    given-names: Seba
+preferred-citation:
+  type: article
+  title: "Using waveform types, discrete Sobolev distances, and trend compatibility to cluster short time series of clinical data"
+  authors:
+    - family-names: Kettlitz
+      given-names: Robyn J. N.
+    - family-names: Cisternas
+      given-names: Daniel
+    - family-names: Olivera-Nappa
+      given-names: Alvaro
+    - family-names: Medina-Ortiz
+      given-names: David
+    - family-names: Contreras
+      given-names: Seba
+  year: 2026
+  # placeholders, fill when the paper is posted / accepted:
+  # doi: 10.XXXX/XXXXX
+  # url: https://arxiv.org/abs/XXXX.XXXXX
+  journal: "submitted to Physical Review E"
