@@ -16,18 +16,23 @@ reported in the paper.
 
 ## Layout
 
-    LICENSE             repository license information
-    CITATION.cff        citation metadata
-    stsclust/           installable implementation of the method
-        README.md       package documentation and usage
-        src/stsclust/   package implementation
-        tests/          package tests
-    analysis/           replication scripts, numbered by execution order
-    benchmarks/         DIB-C, the precursor compared in Sec. VII
-    data/               sample/synthetic cohort and data generator
-    results/            generated JSON, CSV, and LaTeX tables
-    figures/            primary generated figures
-    run_all.sh          canonical end-to-end execution order
+```text
+LICENSE             repository licensing overview
+LICENSES/           detailed license texts
+    MIT.txt         MIT license for source code
+    CC-BY-4.0.txt   CC BY 4.0 license for research materials
+CITATION.cff        citation metadata
+stsclust/           installable implementation of the method
+    README.md       package documentation and usage
+    src/stsclust/   package implementation
+    tests/          package tests
+analysis/           replication scripts, numbered by execution order
+benchmarks/         DIB-C, the precursor compared in Sec. VII
+data/               sample/synthetic cohort and data generator
+results/            generated JSON, CSV, and LaTeX tables
+figures/            primary generated figures
+run_all.sh          canonical end-to-end execution order
+```
 
 `stsclust/` is kept as a self-contained Python project. The replication scripts
 under `analysis/` use that implementation but remain separate from the package
@@ -36,14 +41,23 @@ itself.
 For package-specific installation, usage, API notes, and tests, see
 [`stsclust/README.md`](stsclust/README.md).
 
-The package is released under the
-[MIT License](stsclust/LICENSE).
-
 ## Setup
+
+### Python version
+
+The replication pipeline was tested and validated with **Python 3.12**.
+
+The installable `stsclust` package supports **Python >= 3.10**, as declared in
+`stsclust/pyproject.toml`.
+
+For reproducing the environment used to validate the manuscript results,
+**Python 3.12 is recommended**.
 
 ### Linux / macOS
 
 ```bash
+python --version
+
 python -m venv .venv
 source .venv/bin/activate
 
@@ -57,6 +71,8 @@ python -m pytest stsclust/tests
 ### Windows PowerShell
 
 ```powershell
+python --version
+
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 
@@ -69,6 +85,8 @@ python -m pytest stsclust/tests
 
 The package tests are optional for running the replication pipeline, but they
 provide a quick check that the core implementation is working correctly.
+
+### Dependencies
 
 The versions pinned in `requirements.txt` are the ones used to generate the
 numbers reported in the manuscript:
@@ -257,12 +275,12 @@ normalized before the public release.
 For questions regarding the repository, implementation, or reproducibility:
 
 - **Daniel Cisternas** — Maintainer and Developer  
-  Email: [cisternasdelriodaniel@gmail.com]
+  Email: [cisternasdelriodaniel@gmail.com](mailto:cisternasdelriodaniel@gmail.com)
 
 For scientific correspondence regarding the manuscript and methodology:
 
 - **Seba Contreras** — Corresponding Author  
-  Email: [sacg93@gmail.com]
+  Email: [contreras@buaa.edu.cn](mailto:contreras@buaa.edu.cn)
 
 ## Citation
 
@@ -273,7 +291,11 @@ For package documentation and usage, see
 
 ## License
 
-Source code is released under the [MIT License](LICENSES/MIT.txt).
+Source code and software are released under the
+[MIT License](LICENSES/MIT.txt).
 
-Analysis outputs, figures, tables, and other research materials are
-released under the [Creative Commons Attribution 4.0 International License](LICENSES/CC-BY-4.0.txt).
+Analysis outputs, figures, tables, and other research materials are released
+under the
+[Creative Commons Attribution 4.0 International License](LICENSES/CC-BY-4.0.txt).
+
+See [`LICENSE`](LICENSE) for the repository licensing overview.
