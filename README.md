@@ -1,18 +1,12 @@
 # stsc-ogtt: replication material for *Using waveform types, discrete Sobolev distances, and trend compatibility to cluster short time series of clinical data*
 
-This repository contains the code needed to run the manuscript replication
-pipeline.
+This repository contains the code needed to run the manuscript replication pipeline.
 
-Reproducing the exact numerical results, tables, and figures reported in the
-manuscript requires the full clinical cohort, which cannot be distributed.
+Reproducing the exact numerical results, tables, and figures reported in the manuscript requires the full clinical cohort, which cannot be distributed.
 
-`data/` contains data in the same expected format, and
-`data/make_sample_data.py` can generate a synthetic cohort so that the complete
-pipeline can be exercised end to end.
+`data/` contains data in the same expected format, and `data/make_sample_data.py` can generate a synthetic cohort so that the complete pipeline can be exercised end to end.
 
-With the sample or synthetic data, all scripts can be executed and the complete
-workflow can be tested. Only the full clinical cohort reproduces the values
-reported in the paper.
+With the sample or synthetic data, all scripts can be executed and the complete workflow can be tested. Only the full clinical cohort reproduces the values reported in the paper.
 
 ## Layout
 
@@ -34,12 +28,9 @@ figures/            primary generated figures
 run_all.sh          canonical end-to-end execution order
 ```
 
-`stsclust/` is kept as a self-contained Python project. The replication scripts
-under `analysis/` use that implementation but remain separate from the package
-itself.
+`stsclust/` is kept as a self-contained Python project. The replication scripts under `analysis/` use that implementation but remain separate from the package itself.
 
-For package-specific installation, usage, API notes, and tests, see
-[`stsclust/README.md`](stsclust/README.md).
+For package-specific installation, usage, API notes, and tests, see [`stsclust/README.md`](stsclust/README.md).
 
 ## Setup
 
@@ -47,23 +38,18 @@ For package-specific installation, usage, API notes, and tests, see
 
 The replication pipeline was tested and validated with **Python 3.12**.
 
-The installable `stsclust` package supports **Python >= 3.10**, as declared in
-`stsclust/pyproject.toml`.
+The installable `stsclust` package supports **Python >= 3.10**, as declared in `stsclust/pyproject.toml`.
 
-For reproducing the environment used to validate the manuscript results,
-**Python 3.12 is recommended**.
+For reproducing the environment used to validate the manuscript results, **Python 3.12 is recommended**.
 
 ### Linux / macOS
 
 ```bash
 python --version
-
 python -m venv .venv
 source .venv/bin/activate
-
 python -m pip install -r requirements.txt
 python -m pip install -e stsclust
-
 python -m pip install pytest
 python -m pytest stsclust/tests
 ```
@@ -72,32 +58,26 @@ python -m pytest stsclust/tests
 
 ```powershell
 python --version
-
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-
 python -m pip install -r requirements.txt
 python -m pip install -e stsclust
-
 python -m pip install pytest
 python -m pytest stsclust/tests
 ```
 
-The package tests are optional for running the replication pipeline, but they
-provide a quick check that the core implementation is working correctly.
+The package tests are optional for running the replication pipeline, but they provide a quick check that the core implementation is working correctly.
 
 ### Dependencies
 
-The versions pinned in `requirements.txt` are the ones used to generate the
-numbers reported in the manuscript:
+The versions pinned in `requirements.txt` are the ones used to generate the numbers reported in the manuscript:
 
 - numpy 2.2.6
 - scipy 1.15.3
 - scikit-learn 1.7.2
 - tslearn 0.9.0
 
-Newer versions of scikit-learn may change the random initialization of k-means
-and GMM, causing some benchmark values to move in the third decimal place.
+Newer versions of scikit-learn may change the random initialization of k-means and GMM, causing some benchmark values to move in the third decimal place.
 
 ## Data
 
@@ -110,24 +90,17 @@ and GMM, causing some benchmark values to move in the third decimal place.
 
 The full clinical cohort contains 1283 paired five-point OGTT curves.
 
-`analysis/00_build_cohort.py` documents how `cleaned_data.npz` was constructed
-from the original clinical export, including the cleaning rule and clinical
-criterion. The raw clinical source file cannot be distributed, so this script
-is retained for provenance and is not part of the public replication run.
+`analysis/00_build_cohort.py` documents how `cleaned_data.npz` was constructed from the original clinical export, including the cleaning rule and clinical criterion. The raw clinical source file cannot be distributed, so this script is retained for provenance and is not part of the public replication run.
 
-The operative clinical criterion is implemented in `analysis/common.py` as
-`clinically_normal`.
+The operative clinical criterion is implemented in `analysis/common.py` as `clinically_normal`.
 
-If no `data/cleaned_data.npz` file is available, a synthetic cohort can be
-generated with:
+If no `data/cleaned_data.npz` file is available, a synthetic cohort can be generated with:
 
 ```bash
 python data/make_sample_data.py
 ```
 
-The synthetic cohort has `N=600` and follows the expected input structure. Its
-purpose is to exercise the complete computational pipeline, not to reproduce
-the clinical results of the manuscript.
+The synthetic cohort has `N=600` and follows the expected input structure. Its purpose is to exercise the complete computational pipeline, not to reproduce the clinical results of the manuscript.
 
 ## Run
 
@@ -143,14 +116,11 @@ A specific Python executable can also be supplied:
 PYTHON=python3 ./run_all.sh
 ```
 
-The script first checks whether `data/cleaned_data.npz` exists. If it does not,
-`data/make_sample_data.py` generates the synthetic cohort automatically.
+The script first checks whether `data/cleaned_data.npz` exists. If it does not, `data/make_sample_data.py` generates the synthetic cohort automatically.
 
-With the full clinical cohort, the complete run takes approximately 2 hours on
-a laptop. Most of the runtime is spent in:
+With the full clinical cohort, the complete run takes approximately 2 hours on a laptop. Most of the runtime is spent in:
 
-- `09_visual_benchmark.py`, where k-Shape and DTW k-means are repeatedly refit
-  for the stability estimates
+- `09_visual_benchmark.py`, where k-Shape and DTW k-means are repeatedly refit for the stability estimates
 - the Appendix D sweeps:
   `14_group_count_sweep.py` through `16_gap_under_our_distance.py`
 
@@ -195,9 +165,7 @@ The replication pipeline runs in the following order:
 
 `01_waveform_types.py` is run once for glucose and once for insulin.
 
-`00_build_cohort.py` precedes this sequence conceptually, but requires the
-private raw clinical export and is therefore retained for provenance rather
-than included in `run_all.sh`.
+`00_build_cohort.py` precedes this sequence conceptually, but requires the private raw clinical export and is therefore retained for provenance rather than included in `run_all.sh`.
 
 ## What each script backs
 
@@ -213,19 +181,13 @@ than included in `run_all.sh`.
 | `13_ours_reference_point`, `14_group_count_sweep`, `15_group_count_penalty`, `16_gap_under_our_distance`, `17_combined_grid_figure` | Appendix D and Fig. S4 |
 | `18_sensitivity`, `19_noise_injection`, `20_synthetic`, `21_figure_sensitivity` | Appendix E and its two figures |
 
-`common.py` contains the shared data paths, manuscript parameters, clinical
-criterion, and the two time-series benchmark methods used in Table I.
+`common.py` contains the shared data paths, manuscript parameters, clinical criterion, and the two time-series benchmark methods used in Table I.
 
 `figstyle.py` contains the shared figure styling.
 
-The benchmark table is assembled from multiple scripts that independently refit
-the same partitions. As a consistency check, `results/benchmark_summary.csv`,
-generated by `09_visual_benchmark.py`, and `results/reconstruction_insample.csv`,
-generated by `07_reconstruction_insample.py`, must agree on `eta2_level` and
-`largest_pct` for every method.
+The benchmark table is assembled from multiple scripts that independently refit the same partitions. As a consistency check, `results/benchmark_summary.csv`, generated by `09_visual_benchmark.py`, and `results/reconstruction_insample.csv`, generated by `07_reconstruction_insample.py`, must agree on `eta2_level` and `largest_pct` for every method.
 
-Agreement between these outputs helps verify that the relevant benchmark
-calculations were generated under the same pipeline configuration.
+Agreement between these outputs helps verify that the relevant benchmark calculations were generated under the same pipeline configuration.
 
 ## Expected values with the full cohort
 
@@ -251,24 +213,19 @@ Additional reported values include:
 - Cramer's V: 0.350
 - deviance: 57.80 on 42 degrees of freedom
 
-With the sample or synthetic cohort, group counts, metrics, tables, and figures
-will differ. This is expected.
+With the sample or synthetic cohort, group counts, metrics, tables, and figures will differ. This is expected.
 
-## Beta note
+## Release status
 
-This repository is currently a private reproducibility beta.
+`v0.3.0` establishes the current reproducibility baseline for the STSC-OGTT repository.
 
-The complete pipeline has been tested end to end with the local installable
-`stsclust` package and the analysis sequence defined in `run_all.sh`.
+The complete pipeline has been tested end to end using the local installable `stsclust` package and the analysis sequence defined in `run_all.sh`.
 
-Some cleanup is still planned before a public release, including normalization
-of a small number of legacy figure-output paths.
+The repository is structured to support manuscript reproducibility, implementation validation, and inspection of the computational workflow while keeping the clinical source data outside version control.
 
-A few scripts may still generate files under `Figures_Final/` instead of
-`figures/`.
+Generated outputs are excluded from version control where appropriate, and the public sample/synthetic data workflow can be used to exercise the complete pipeline without access to the private clinical cohort.
 
-`Figures_Final/` is generated output and is ignored by Git. These paths will be
-normalized before the public release.
+Future releases may include maintenance, documentation, testing, and reproducibility improvements without changing the role of `v0.3.0` as the current clean research baseline.
 
 ## Contact
 
@@ -286,16 +243,12 @@ For scientific correspondence regarding the manuscript and methodology:
 
 For citation information, see [`CITATION.cff`](CITATION.cff).
 
-For package documentation and usage, see
-[`stsclust/README.md`](stsclust/README.md).
+For package documentation and usage, see [`stsclust/README.md`](stsclust/README.md).
 
 ## License
 
-Source code and software are released under the
-[MIT License](LICENSES/MIT.txt).
+Source code and software are released under the [MIT License](LICENSES/MIT.txt).
 
-Analysis outputs, figures, tables, and other research materials are released
-under the
-[Creative Commons Attribution 4.0 International License](LICENSES/CC-BY-4.0.txt).
+Analysis outputs, figures, tables, and other research materials are released under the [Creative Commons Attribution 4.0 International License](LICENSES/CC-BY-4.0.txt).
 
 See [`LICENSE`](LICENSE) for the repository licensing overview.
