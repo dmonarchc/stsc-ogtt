@@ -155,8 +155,8 @@ core implementation whenever possible.
 
 ## Status
 
-This package is currently distributed as part of the private reproducibility
-beta of the manuscript repository.
+This package is distributed as part of the public manuscript replication repository.
+A standalone release and distribution through PyPI are planned as part of future development.
 
 The implementation is installable in editable mode and the current package test
 suite passes successfully. Additional API, documentation, packaging, and

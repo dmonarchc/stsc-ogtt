@@ -1,8 +1,26 @@
+# Python generated files
 __pycache__/
 *.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
 .venv/
+
+# Generated scientific outputs
 results/
 figures/
-data/cleaned_data.npz
 Figures_Final/
-*.egg-info/
+
+# Restricted clinical data
+data/**/*.xlsx
+data/**/*.xls
+data/**/*.npz
+data/**/*.npy
+data/**/*.csv
+data/**/*.parquet
+
+# Local environment and credentials
+.env
+.env.*

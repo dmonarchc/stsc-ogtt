@@ -7,8 +7,14 @@ grid t = 0, 30, 60, 90, 120 min, with levels and amplitudes in the range of the
 real test, and labels each subject with the same clinical criterion as the
 paper (common.clinically_normal). Nothing in it is patient data, and the
 numbers it produces are NOT the numbers of the paper; they only exercise the
-code. Replace the file with the sample provided by the authors, in the same
-format, to reproduce the reported values.
+code. 
+
+The generated synthetic cohort allows the complete computational workflow
+to be executed and tested without access to private clinical data.
+
+Reproducing the exact numerical results reported in the manuscript
+requires the original clinical cohort, which is not publicly distributed.
+
 
     python data/make_sample_data.py [--N 600] [--seed 0]
 
