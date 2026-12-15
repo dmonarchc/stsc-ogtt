@@ -1,5 +1,7 @@
 # stsc-ogtt: replication material for *Using waveform types, discrete Sobolev distances, and trend compatibility to cluster short time series of clinical data*
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25217803.svg)](https://doi.org/10.5281/zenodo.25217803)
+
 This repository contains the code needed to run the manuscript replication pipeline.
 
 Reproducing the exact numerical results, tables, and figures reported in the manuscript requires the full clinical cohort, which cannot be distributed.
