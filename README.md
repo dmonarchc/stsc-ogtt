@@ -4,7 +4,7 @@ This repository contains the code needed to run the manuscript replication pipel
 
 Reproducing the exact numerical results, tables, and figures reported in the manuscript requires the full clinical cohort, which cannot be distributed.
 
-`data/` contains data in the same expected format, and `data/make_sample_data.py` can generate a synthetic cohort so that the complete pipeline can be exercised end to end.
+`data/` provides sample/synthetic data in the expected input format, and `data/make_sample_data.py` can generate a synthetic cohort so that the complete pipeline can be exercised end to end. The private clinical cohort is not distributed as part of this repository.
 
 With the sample or synthetic data, all scripts can be executed and the complete workflow can be tested. Only the full clinical cohort reproduces the values reported in the paper.
 
@@ -16,7 +16,9 @@ LICENSES/           detailed license texts
     MIT.txt         MIT license for source code
     CC-BY-4.0.txt   CC BY 4.0 license for research materials
 CITATION.cff        citation metadata
+requirements.txt    compatibility entry point for experiment installation
 stsclust/           installable implementation of the method
+    pyproject.toml  package metadata and dependency declarations
     README.md       package documentation and usage
     src/stsclust/   package implementation
     tests/          package tests
@@ -38,7 +40,7 @@ For package-specific installation, usage, API notes, and tests, see [`stsclust/R
 
 The replication pipeline was tested and validated with **Python 3.12**.
 
-The installable `stsclust` package supports **Python >= 3.10**, as declared in `stsclust/pyproject.toml`.
+The installable `stsclust` package declares **Python >= 3.10** in `stsclust/pyproject.toml`. The experimental dependency set should be installed using Python 3.12 as recommended below; the package minimum does not imply that every experimental dependency supports Python 3.10.
 
 For reproducing the environment used to validate the manuscript results, **Python 3.12 is recommended**.
 
@@ -48,10 +50,9 @@ For reproducing the environment used to validate the manuscript results, **Pytho
 python --version
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip install -e stsclust
-python -m pip install pytest
-python -m pytest stsclust/tests
+python -m pip install -e "./stsclust[experiments,dev]"
+python -m pip check
+python -m pytest stsclust/tests -v
 ```
 
 ### Windows PowerShell
@@ -60,28 +61,64 @@ python -m pytest stsclust/tests
 python --version
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m pip install -e stsclust
-python -m pip install pytest
-python -m pytest stsclust/tests
+python -m pip install -e "./stsclust[experiments,dev]"
+python -m pip check
+python -m pytest stsclust/tests -v
 ```
 
-The package tests are optional for running the replication pipeline, but they provide a quick check that the core implementation is working correctly.
+Run the setup commands from the repository root. The editable installation uses the local `stsclust/` project, not a separately installed copy of the package.
+
+The package tests are optional for running the replication pipeline, but they provide a quick check that the core implementation is working correctly. To install the package and experimental dependencies without the development tools, use:
+
+```bash
+python -m pip install -e "./stsclust[experiments]"
+```
+
+For the library alone, use:
+
+```bash
+python -m pip install -e ./stsclust
+```
+
+The compatibility command `python -m pip install -r requirements.txt` also installs the local package with the experimental dependencies. It is an alternative to the experimental installation command above, not an additional step.
 
 ### Dependencies
 
-The versions pinned in `requirements.txt` are the ones used to generate the numbers reported in the manuscript:
+All direct package dependencies are declared in [`stsclust/pyproject.toml`](stsclust/pyproject.toml), which is the single source of truth for installation:
 
-- numpy 2.2.6
-- scipy 1.15.3
-- scikit-learn 1.7.2
-- tslearn 0.9.0
+- **Core:** NumPy, SciPy, and scikit-learn.
+- **`experiments` extra:** manuscript-specific versions of the core dependencies, together with pandas, matplotlib, tslearn, and openpyxl (used for reading the original clinical export in `analysis/00_build_cohort.py`).
+- **`dev` extra:** pytest and ruff.
+
+The `experiments` extra preserves the following version pins from the original manuscript requirements:
+
+| Dependency | Version |
+|---|---|
+| NumPy | `2.2.6` |
+| SciPy | `1.15.3` |
+| scikit-learn | `1.7.2` |
+| tslearn | `0.9.0` |
+| pandas | `>=2.2` |
+| matplotlib | `>=3.9` |
+| openpyxl | `>=3.1` |
+
+The original manuscript requirements fixed the first four versions. The remaining three use minimum versions, and transitive dependencies are resolved by pip. These specifications are not a complete lock of the historical manuscript environment.
 
 Newer versions of scikit-learn may change the random initialization of k-means and GMM, causing some benchmark values to move in the third decimal place.
 
+The updated installation procedure was validated on Windows with Python 3.12.10: `pip check` reported no broken requirements, all seven declared core/experimental dependencies could be imported, and all nine package tests passed. The complete scientific pipeline was previously validated for the `v0.3.0` baseline; it was not rerun as part of this packaging update.
+
 ## Data
 
-`data/cleaned_data.npz` contains:
+### Data availability
+
+The full clinical OGTT cohort is private and cannot be publicly distributed. This restriction applies both to the original clinical export and to any processed files containing patient-level clinical data. Neither the repository nor its public archival releases should include these restricted data or outputs that disclose individual patient information.
+
+The public sample/synthetic workflow is provided to validate the computational implementation without access to the private cohort. Synthetic results must not be interpreted as the clinical results reported in the manuscript. Exact numerical reproduction requires the restricted clinical cohort.
+
+### Data format
+
+The expected input file, `data/cleaned_data.npz`, contains:
 
 - `G`: glycemia curves, shape `(N, 5)`, in mg/dL
 - `I`: insulinemia curves, shape `(N, 5)`, in uU/mL
@@ -221,11 +258,13 @@ With the sample or synthetic cohort, group counts, metrics, tables, and figures 
 
 The complete pipeline has been tested end to end using the local installable `stsclust` package and the analysis sequence defined in `run_all.sh`.
 
-The repository is structured to support manuscript reproducibility, implementation validation, and inspection of the computational workflow while keeping the clinical source data outside version control.
+The repository is structured to support manuscript reproducibility, implementation validation, and inspection of the computational workflow while keeping both the raw and processed private clinical data outside public version control.
 
 Generated outputs are excluded from version control where appropriate, and the public sample/synthetic data workflow can be used to exercise the complete pipeline without access to the private clinical cohort.
 
 Future releases may include maintenance, documentation, testing, and reproducibility improvements without changing the role of `v0.3.0` as the current clean research baseline.
+
+A versioned archival release of the repository is planned for Zenodo. The archive will contain the software, replication scripts, documentation, synthetic/sample materials cleared for public distribution, and research outputs cleared for public release. The restricted clinical data will not be included. GitHub remains the development repository; the Zenodo release will provide a fixed, citable snapshot. Its DOI will be added when the archive is published.
 
 ## Contact
 
@@ -241,7 +280,16 @@ For scientific correspondence regarding the manuscript and methodology:
 
 ## Citation
 
-For citation information, see [`CITATION.cff`](CITATION.cff).
+If you use this software or replication material, please cite the manuscript:
+
+*Using waveform types, discrete Sobolev distances, and trend compatibility to cluster short time series of clinical data* (2026). arXiv preprint, arXiv:2611.33623.
+
+- Preprint: <https://arxiv.org/abs/2611.33623>
+- DOI: [10.48550/arXiv.2611.33623](https://doi.org/10.48550/arXiv.2611.33623)
+
+For complete citation metadata, including the authors, see [`CITATION.cff`](CITATION.cff).
+
+The DOI of the versioned Zenodo software archive will be added separately once it is available.
 
 For package documentation and usage, see [`stsclust/README.md`](stsclust/README.md).
 
@@ -249,6 +297,8 @@ For package documentation and usage, see [`stsclust/README.md`](stsclust/README.
 
 Source code and software are released under the [MIT License](LICENSES/MIT.txt).
 
-Analysis outputs, figures, tables, and other research materials are released under the [Creative Commons Attribution 4.0 International License](LICENSES/CC-BY-4.0.txt).
+Publicly released analysis outputs, figures, tables, and other research materials are released under the [Creative Commons Attribution 4.0 International License](LICENSES/CC-BY-4.0.txt), subject to any separately stated third-party rights or restrictions.
+
+Neither the MIT license nor the CC BY 4.0 license grants access to or permission to use, redistribute, or publish the private clinical cohort, its raw export, or processed patient-level clinical data. These data are not covered by the repository's public licenses. Only research materials cleared for public release are included in the public distribution.
 
 See [`LICENSE`](LICENSE) for the repository licensing overview.

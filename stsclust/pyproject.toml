@@ -9,7 +9,7 @@ description = "Clustering short time series with discrete Sobolev distances and 
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-# email addresses pending confirmation with the authors before release
+
 authors = [
     { name = "Robyn J. N. Kettlitz" },
     { name = "Daniel Cisternas" },
@@ -17,11 +17,40 @@ authors = [
     { name = "David Medina-Ortiz" },
     { name = "Seba Contreras", email = "contreras@buaa.edu.cn" },
 ]
-maintainers = [{ name = "Daniel Cisternas" }]
-dependencies = ["numpy>=1.24", "scipy>=1.10", "scikit-learn>=1.3"]
+
+maintainers = [
+    { name = "Daniel Cisternas" }
+]
+
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.3"
+]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+
+# Development and testing
+dev = [
+    "pytest",
+    "ruff"
+]
+
+# Scientific experiments and manuscript reproduction
+experiments = [
+    "numpy==2.2.6",
+    "scipy==1.15.3",
+    "scikit-learn==1.7.2",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+    "tslearn==0.9.0",
+    "openpyxl>=3.1"
+]
+
+[project.urls]
+Repository = "https://github.com/dmonarchc/stsc-ogtt"
+Issues = "https://github.com/dmonarchc/stsc-ogtt/issues"
+Paper = "https://doi.org/10.48550/arXiv.2611.33623"
 
 [tool.setuptools.packages.find]
 where = ["src"]

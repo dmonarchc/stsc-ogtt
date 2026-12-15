@@ -1,8 +1,4 @@
-# versions used for every number in the manuscript
-numpy==2.2.6
-scipy==1.15.3
-scikit-learn==1.7.2
-pandas>=2.2
-matplotlib>=3.9
-tslearn==0.9.0
-openpyxl>=3.1      # only for analysis/00_build_cohort.py, which reads the raw export
+# Install stsclust and manuscript experiment dependencies.
+# Dependency specifications are maintained in stsclust/pyproject.toml.
+
+-e ./stsclust[experiments]

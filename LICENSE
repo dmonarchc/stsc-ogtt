@@ -5,9 +5,17 @@ This repository contains both software and scientific research materials.
 Software and source code are licensed under the MIT License.
 See LICENSES/MIT.txt.
 
-Analysis outputs, figures, tables, and other research materials are licensed
-under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+Analysis outputs, figures, tables, and other publicly released research
+materials are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
 See LICENSES/CC-BY-4.0.txt.
 
-Unless otherwise stated in an individual file, these terms apply according
-to the type of material described above.
+Publicly distributed synthetic datasets are licensed under CC BY 4.0.
+
+The original clinical datasets and any restricted patient-level data
+are not covered by either of these licenses. Such data are subject to
+privacy, confidentiality, and data access restrictions and are not
+distributed as part of this repository.
+
+Unless otherwise stated in an individual file, these terms apply
+according to the type of material described above.
