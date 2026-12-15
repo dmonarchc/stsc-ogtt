@@ -1,57 +1,41 @@
-[build-system]
-requires = ["setuptools>=68"]
-build-backend = "setuptools.build_meta"
+cff-version: 1.2.0
+message: "If you use stsclust, please cite the paper below."
+title: "stsc-ogtt"
+type: software
+version: "0.3.1"
+date-released: 2026-12-14
+license: MIT
+repository-code: "https://github.com/dmonarchc/stsc-ogtt"
 
-[project]
-name = "stsclust"
-version = "0.1.0rc1"
-description = "Clustering short time series with discrete Sobolev distances and sign-pattern coarse-graining"
-readme = "README.md"
-requires-python = ">=3.10"
-license = { text = "MIT" }
+authors:
+  - family-names: Kettlitz
+    given-names: Robyn J. N.
+  - family-names: Cisternas
+    given-names: Daniel
+  - family-names: Olivera-Nappa
+    given-names: Alvaro
+  - family-names: Medina-Ortiz
+    given-names: David
+  - family-names: Contreras
+    given-names: Seba
 
-authors = [
-    { name = "Robyn J. N. Kettlitz" },
-    { name = "Daniel Cisternas" },
-    { name = "Alvaro Olivera-Nappa" },
-    { name = "David Medina-Ortiz" },
-    { name = "Seba Contreras", email = "contreras@buaa.edu.cn" },
-]
-
-maintainers = [
-    { name = "Daniel Cisternas" }
-]
-
-dependencies = [
-    "numpy>=1.24",
-    "scipy>=1.10",
-    "scikit-learn>=1.3"
-]
-
-[project.optional-dependencies]
-
-# Development and testing
-dev = [
-    "pytest",
-    "ruff"
-]
-
-# Scientific experiments and manuscript reproduction
-experiments = [
-    "numpy==2.2.6",
-    "scipy==1.15.3",
-    "scikit-learn==1.7.2",
-    "pandas>=2.2",
-    "matplotlib>=3.9",
-    "tslearn==0.9.0",
-    "openpyxl>=3.1"
-]
-
-[project.urls]
-Repository = "https://github.com/dmonarchc/stsc-ogtt"
-Issues = "https://github.com/dmonarchc/stsc-ogtt/issues"
-Paper = "https://doi.org/10.48550/arXiv.2611.33623"
-
-[tool.setuptools.packages.find]
-where = ["src"]
-include = ["stsclust*"]
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Using waveform types, discrete Sobolev distances, and trend compatibility to cluster short time series of clinical data"
+  authors:
+    - family-names: Kettlitz
+      given-names: Robyn J. N.
+    - family-names: Cisternas
+      given-names: Daniel
+    - family-names: Olivera-Nappa
+      given-names: Alvaro
+    - family-names: Medina-Ortiz
+      given-names: David
+    - family-names: Contreras
+      given-names: Seba
+  year: 2026
+  month: 11
+  doi: "10.48550/arXiv.2611.33623"
+  url: "https://arxiv.org/abs/2611.33623"
+  journal: "arXiv"

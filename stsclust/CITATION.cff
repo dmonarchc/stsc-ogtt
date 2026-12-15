@@ -1,10 +1,12 @@
 cff-version: 1.2.0
 message: "If you use stsclust, please cite the paper below."
 title: "stsclust"
-version: 0.1.0rc1
+type: software
+version: "0.1.0rc1"
 date-released: 2026-08-17
 license: MIT
-repository-code: "https://github.com/PLACEHOLDER/stsclust"  # fill at release
+repository-code: "https://github.com/dmonarchc/stsc-ogtt"
+
 authors:
   - family-names: Kettlitz
     given-names: Robyn J. N.
@@ -16,9 +18,11 @@ authors:
     given-names: David
   - family-names: Contreras
     given-names: Seba
+
 preferred-citation:
   type: article
-  title: "Clustering short time series through discrete Sobolev distances and trend compatibility"
+  status: preprint
+  title: "Using waveform types, discrete Sobolev distances, and trend compatibility to cluster short time series of clinical data"
   authors:
     - family-names: Kettlitz
       given-names: Robyn J. N.
@@ -31,7 +35,7 @@ preferred-citation:
     - family-names: Contreras
       given-names: Seba
   year: 2026
-  # placeholders, fill when the paper is posted / accepted:
-  # doi: 10.XXXX/XXXXX
-  # url: https://arxiv.org/abs/XXXX.XXXXX
-  journal: "submitted to Physical Review E"
+  month: 11
+  doi: "10.48550/arXiv.2611.33623"
+  url: "https://arxiv.org/abs/2611.33623"
+  journal: "arXiv"
